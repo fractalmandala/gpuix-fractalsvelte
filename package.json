@@ -55,9 +55,9 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/khromov/gpuix-fractalsvelte"
+		"url": "git+https://github.com/fractalmandala/gpuix-fractalsvelte.git"
 	},
-	"homepage": "https://gpuix-fractalsvelte.stanislav.garden",
+	"homepage": "https://github.com/fractalmandala/gpuix-fractalsvelte#readme",
 	"keywords": [
 		"svelte",
 		"gpui",
