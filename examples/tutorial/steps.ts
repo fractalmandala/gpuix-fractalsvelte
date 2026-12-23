@@ -112,7 +112,7 @@ export const STEPS: Step[] = [
 				label: 'terminal',
 				language: 'bash',
 				source: [
-					'npm create gpuix-fractalsvelte@latest my-app   # a new app',
+					'npm create @fractaldesign/gpuix-fractalsvelte@latest my-app   # a new app',
 					'npm install gpuix-fractalsvelte                # or add it to an existing one',
 					'',
 					'npx gpuix-fractalsvelte app.ts          # Node',

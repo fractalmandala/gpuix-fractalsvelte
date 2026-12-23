@@ -12,7 +12,7 @@ the `bun:` twins included. `@gpuix/native` comes prebuilt from npm, and so does 
 dependency here and a peer dependency of the published packages.
 
 ```bash
-git clone https://github.com/khromov/gpuix-fractalsvelte
+git clone https://github.com/fractalmandala/gpuix-fractalsvelte
 cd gpuix-fractalsvelte
 nvm use
 bun install

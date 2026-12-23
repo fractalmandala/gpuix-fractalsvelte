@@ -515,6 +515,4 @@ app and a normal Svelte app such as SvelteKit. A Vite or SvelteKit build gets th
 under the same import paths, with the same props and CSS variables: the browser scrolls the `Scroller`, `Portal` moves
 its layer to `<body>`, `Tooltip` and `Popover` place a fixed layer beside the trigger, and `RtlText`
 is a `<div dir="rtl">`. See
-[Rendering Svelte components in both gpuix-fractalsvelte and normal DOM](dom.md#the-components-in-the-dom),
-and for the first four inside a library that a SvelteKit site and a GPUI window share,
-[gpuix-fractalsvelte-sveltekit-shared-components-demo](https://github.com/khromov/gpuix-fractalsvelte-sveltekit-shared-components-demo).
+[Rendering Svelte components in both gpuix-fractalsvelte and normal DOM](dom.md#the-components-in-the-dom).

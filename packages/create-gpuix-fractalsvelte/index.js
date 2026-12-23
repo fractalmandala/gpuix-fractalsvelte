@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // @ts-check
 /**
- * `npm create gpuix-fractalsvelte [dir] [--github owner/repo | --no-github]` — copies the starter into
+ * `npm create @fractaldesign/gpuix-fractalsvelte [dir] [--github owner/repo | --no-github]` — copies the starter into
  * `dir` and pins the gpuix-fractalsvelte release this scaffolder was published with. The GitHub release
  * workflow (release-please, binaries for every platform, the update manifest) is offered as a
  * question, or decided by the flags; with a repository named, the app's update URL is filled in.
@@ -24,7 +24,7 @@ const REPO = /^[\w.-]+\/[\w.-]+$/;
 
 const argv = process.argv.slice(2);
 if (argv.includes('--help') || argv.includes('-h')) {
-	console.log(`usage: npm create gpuix-fractalsvelte@latest [directory] [--github owner/repo | --no-github]
+	console.log(`usage: npm create @fractaldesign/gpuix-fractalsvelte@latest [directory] [--github owner/repo | --no-github]
 
   --github owner/repo   keep the GitHub release workflow and point the app's update manifest at that
                         repository's releases; --github alone keeps the workflow and leaves the URL for later

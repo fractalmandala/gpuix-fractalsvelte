@@ -484,11 +484,7 @@ so Chrome fast-forwards frames forever and hangs.
 desktop path. `exports["."]` nests the conditions — `svelte-custom-renderer` → (`browser` → `web.ts`, else
 `index.ts`), `default` → `dom.ts` — and `./components/*` likewise falls back to
 `src/components/dom/*`; `./dom` names the DOM build for a tool that sets `svelte-custom-renderer` anyway,
-such as a hybrid app's tsconfig. `docs/dom.md` is the user-facing page.
-`github.com/khromov/gpuix-fractalsvelte-sveltekit-shared-components-demo` is a companion repository (a
-SvelteKit site and a GPUI window sharing one component library on this package, with the two
-typechecks a hybrid app needs); a change to the DOM build's API or the components' props should
-keep it building. The design:
+such as a hybrid app's tsconfig. `docs/dom.md` is the user-facing page. The design:
 
 - **`IS_GPUIX` is a constant per entry** (`true` in `web.ts`, hence in `index.ts`; `false` in
   `dom.ts`), not `get_native() !== null`, so a `.svelte.ts` module can read it before `render()`.
@@ -1379,9 +1375,9 @@ user-facing rules; these are the ones that bite most often, and the renderer beh
 bumps the minor, `include-component-in-tag: false` for `vX.Y.Z` tags, and `extra-files` keeping
 `packages/create-gpuix-fractalsvelte/package.json` and `packages/ui/package.json` at the root's version (the
 scaffolder writes `^<its own version>` into the app it creates, so `starter/package.json`'s own pin
-can lag). Merging the release PR publishes `gpuix-fractalsvelte`, `create-gpuix-fractalsvelte` and
+can lag). Merging the release PR publishes `@fractaldesign/gpuix-fractalsvelte`, `@fractaldesign/create-gpuix-fractalsvelte` and
 `gpuix-fractalsvelte-ui` on Linux with npm trusted publishing (OIDC, `id-token: write`); each package has
-its own trusted publisher on npmjs.com (`khromov/gpuix-fractalsvelte`, workflow `release.yml`), and each
+its own trusted publisher on npmjs.com (`fractalmandala/gpuix-fractalsvelte`, workflow `release.yml`), and each
 publish step skips a version already on npm, so a job that failed part-way can be re-run. npm only
 lets a trusted publisher be configured on a package that already exists, so a new package starts
 from an empty placeholder published by hand and then deprecated (`gpuix-fractalsvelte-ui@0.0.1`), and npm

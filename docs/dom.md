@@ -12,10 +12,7 @@ equivalent or do nothing.
 
 ## Setup
 
-A complete project to copy from is
-[gpuix-fractalsvelte-sveltekit-shared-components-demo](https://github.com/khromov/gpuix-fractalsvelte-sveltekit-shared-components-demo):
-a SvelteKit site on adapter-static and a GPUI window rendering one component library, with the
-typechecks for both sides set up. The short version: install `gpuix-fractalsvelte` next to your app's own
+The short version: install `gpuix-fractalsvelte` next to your app's own
 `svelte`, and use the Svelte plugin as usual:
 
 ```js
@@ -207,9 +204,7 @@ The DOM build makes the imports resolve and the components exist; the component 
 stay inside what both renderers draw the same way. The repository's
 [`examples/cross-target`](../examples/cross-target) is one such component, opened in a window by
 `npm run demo:cross` and served by Vite with `npm run demo:dom`; `test:cross-target` and
-`test:dom` click through it on each renderer. The
-[shared-components demo](https://github.com/khromov/gpuix-fractalsvelte-sveltekit-shared-components-demo)
-is a whole library written this way, typechecked as DOM markup and as GPUI markup.
+`test:dom` click through it on each renderer.
 
 - Use `div` for boxes and text, `display: flex` where you need it, and `<style>` blocks with
   class rules and `:hover`. Colours as `var(--token)`, declared in a `:root` rule or set with one

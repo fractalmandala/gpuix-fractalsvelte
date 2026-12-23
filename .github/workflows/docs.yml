@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 env:
-  IMAGE: ghcr.io/khromov/gpuix-fractalsvelte-docs
+  IMAGE: ghcr.io/fractalmandala/gpuix-fractalsvelte-docs
   CAPROVER_APP: gpuix-fractalsvelte
 
 jobs:

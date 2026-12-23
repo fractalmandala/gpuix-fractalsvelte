@@ -25,7 +25,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://github.com/khromov/gpuix-fractalsvelte",
+		"url": "https://github.com/fractalmandala/gpuix-fractalsvelte",
 		"directory": "packages/ui"
 	},
 	"homepage": "https://gpuix-fractalsvelte.stanislav.garden/ui.html",

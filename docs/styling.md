@@ -602,5 +602,5 @@ The repository's [styling playground](../examples/styling-playground) renders ea
 next to what GPUI made of it, in three groups: reads like CSS, looks like CSS but is not, and
 GPUI-only. It is one ordinary component,
 [`StylingPlayground.svelte`](../examples/styling-playground/StylingPlayground.svelte), so copy it
-into a project made with `npm create gpuix-fractalsvelte` and point `app.ts` at it, or run
+into a project made with `npm create @fractaldesign/gpuix-fractalsvelte` and point `app.ts` at it, or run
 `npm run demo:styling` in a clone of the repository.

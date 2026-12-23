@@ -20,10 +20,10 @@ import { build as vite_build } from 'vite';
 import { dom_plugins } from './vite-dom.ts';
 import { PLAYGROUND_BODY, PLAYGROUND_CSS, build_playground } from './playground.ts';
 
-const REPO = 'https://github.com/khromov/gpuix-fractalsvelte';
+const REPO = 'https://github.com/fractalmandala/gpuix-fractalsvelte';
 const RAW = REPO.replace('https://github.com/', 'https://raw.githubusercontent.com/');
 const SITE = 'https://gpuix-fractalsvelte.stanislav.garden/';
-const NPM = 'https://www.npmjs.com/package/gpuix-fractalsvelte';
+const NPM = 'https://www.npmjs.com/package/@fractaldesign/gpuix-fractalsvelte';
 
 const PAGES = [
 	{ source: 'README.md', name: 'overview', nav: 'Overview', about: 'what the package is, setup, how it differs from Svelte on the web, TypeScript config' },
@@ -431,7 +431,7 @@ const head = ({ title, about, url, extra }: Head) => `<!doctype html>
 <meta name="twitter:image:alt" content="${OG_ALT}">
 <style>${CSS}</style>
 <script src="prism.js" defer></script>
-${extra}<script defer crossorigin="anonymous" src="https://u.khromov.se/u.js" data-website-id="4acad772-f733-4a21-ba45-e25689155f2a"></script>
+${extra}
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>`;

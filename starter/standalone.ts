@@ -11,7 +11,7 @@ render(App, {
 	app: {
 		identifier: 'com.example.gpuix-fractalsvelte-starter',
 		// Where a built app looks for a newer version of itself; the release workflow publishes it
-		// there (`npm create gpuix-fractalsvelte -- --github owner/repo` fills this in). `publicKey` from
+		// there (`npm create @fractaldesign/gpuix-fractalsvelte -- --github owner/repo` fills this in). `publicKey` from
 		// `gpuix-fractalsvelte update keygen` makes the app refuse a manifest you did not sign.
 		// See the Updating page of the docs.
 		// update: { manifest: 'https://github.com/<owner>/<repo>/releases/latest/download/update.json' }

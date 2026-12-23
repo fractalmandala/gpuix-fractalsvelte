@@ -1,6 +1,6 @@
 # gpuix-fractalsvelte-ui
 
-A UI toolkit for [gpuix-fractalsvelte](https://github.com/khromov/gpuix-fractalsvelte): one set of Svelte
+A UI toolkit for [gpuix-fractalsvelte](https://github.com/fractalmandala/gpuix-fractalsvelte): one set of Svelte
 components for a native GPUI window and a browser DOM (Vite, SvelteKit). Buttons, fields, choices,
 menus, dialogs, toasts, layout and feedback pieces, and the theme behind them.
 

@@ -1,17 +1,17 @@
 # gpuix-fractalsvelte
 
-[Docs](https://gpuix-fractalsvelte.stanislav.garden/) · [Playground](https://gpuix-fractalsvelte.stanislav.garden/playground.html) · [npm](https://www.npmjs.com/package/gpuix-fractalsvelte)
+[Docs](https://gpuix-fractalsvelte.stanislav.garden/) · [Playground](https://gpuix-fractalsvelte.stanislav.garden/playground.html) · [npm](https://www.npmjs.com/package/@fractaldesign/gpuix-fractalsvelte)
 
 Write desktop apps in Svelte and render them into a native, GPU-accelerated window.
 gpuix-fractalsvelte is a Svelte custom renderer for [GPUI](https://www.gpui.rs/), the UI framework behind
 the Zed editor. It talks to GPUI through [`@gpuix/native`](https://www.npmjs.com/package/@gpuix/native).
 
-![Four gpuix-fractalsvelte demos running as native macOS windows](https://raw.githubusercontent.com/khromov/@fractaldesign/gpuix-fractalsvelte/main/.github/resources/demos.png)
+![Four gpuix-fractalsvelte demos running as native macOS windows](https://raw.githubusercontent.com/fractalmandala/gpuix-fractalsvelte/main/.github/resources/demos.png)
 
 ## Quick start
 
 ```bash
-npm create gpuix-fractalsvelte@latest my-app
+npm create @fractaldesign/gpuix-fractalsvelte@latest my-app
 cd my-app
 npm install
 npm start
@@ -19,11 +19,11 @@ npm start
 
 A counter opens in its own window. Edit `App.svelte`, save, and the window hot-reloads.
 
-![The starter app's window: a dark card with the count 2, a minus button, a plus button and the hint "Edit App.svelte and save — the window hot-reloads."](https://raw.githubusercontent.com/khromov/@fractaldesign/gpuix-fractalsvelte/main/homepage/assets/shots/hot-before.png)
+![The starter app's window: a dark card with the count 2, a minus button, a plus button and the hint "Edit App.svelte and save — the window hot-reloads."](https://raw.githubusercontent.com/fractalmandala/gpuix-fractalsvelte/main/homepage/assets/shots/hot-before.png)
 
 You need **Node.js 24 or later** or **Bun 1.4 or later**, on macOS (Apple Silicon), Windows (x64
 or arm64) or Linux (x64). The GPUI binary comes prebuilt from npm, so `npm install` is all the
-setup there is. On Bun, run `bun create gpuix-fractalsvelte my-app`, then `cd my-app`, `bun install` and
+setup there is. On Bun, run `bun create @fractaldesign/gpuix-fractalsvelte my-app`, then `cd my-app`, `bun install` and
 `bun run start`. Building the app for distribution (`npm run build`: a `.app` on macOS, an `.exe`
 on Windows, a binary on Linux) needs [Bun](https://bun.com) even if you develop on Node; see
 [Shipping](docs/shipping.md).
@@ -133,9 +133,7 @@ files, spawn processes, open SQLite databases and load native addons directly.
 - **Svelte components render in both gpuix-fractalsvelte and a normal DOM.** The same components can be shared
   between a gpuix-fractalsvelte app and a normal Svelte app such as SvelteKit: a Vite or SvelteKit build
   gets DOM versions of every helper and component under the same imports, and `IS_GPUIX` tells a
-  component which renderer it is on. → [docs/dom.md](docs/dom.md), and a SvelteKit site and a GPUI window
-  sharing one component library:
-  [gpuix-fractalsvelte-sveltekit-shared-components-demo](https://github.com/khromov/gpuix-fractalsvelte-sveltekit-shared-components-demo)
+  component which renderer it is on. → [docs/dom.md](docs/dom.md)
 - **A UI toolkit for both renderers.** `gpuix-fractalsvelte-ui` is buttons, fields, choices, menus,
   dialogs, toasts, layout and feedback components and a router for an app's screens, written once
   for a GPUI window and the DOM, with the theme behind them.
@@ -246,7 +244,7 @@ Event handlers take a `GpuixEvent` and `{@attach}` gets a `ShadowNode`. Both are
 
 Every example under [`examples/`](examples/) is an ordinary app: its `.svelte` components and a
 `main.ts` that calls `render_hot`, so any of them drops into a project made with
-`npm create gpuix-fractalsvelte` (`liquid-glass-ffi` also needs the `liquid-glass` component beside it).
+`npm create @fractaldesign/gpuix-fractalsvelte` (`liquid-glass-ffi` also needs the `liquid-glass` component beside it).
 The scripts below run them in a clone of the repository (`bun install`, then the command):
 
 |                            |                                                                                                                                       |
@@ -266,11 +264,6 @@ The scripts below run them in a clone of the repository (`bun install`, then the
 
 Each of these, apart from `demo:web` (which always runs on Bun) and `demo:dom` / `demo:ui-dom`
 (Vite), has a Bun twin under a `bun:` prefix, such as `npm run bun:demo:counter`.
-
-Outside this repository,
-[gpuix-fractalsvelte-sveltekit-shared-components-demo](https://github.com/khromov/gpuix-fractalsvelte-sveltekit-shared-components-demo)
-is a small component library rendered by a SvelteKit site and by a GPUI window at the same time,
-with `npm run dev` opening both.
 
 ## About the Svelte version
 

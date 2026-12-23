@@ -109,7 +109,7 @@ bucket, a plain web server.
 
 ## On GitHub
 
-`npm create gpuix-fractalsvelte` offers to add `.github/workflows/release.yml`, which does steps 3 and 4
+`npm create @fractaldesign/gpuix-fractalsvelte` offers to add `.github/workflows/release.yml`, which does steps 3 and 4
 for you, and asks for the repository (`owner/name`) to write the manifest URL into
 `standalone.ts`. In a script, pass `--github owner/repo` or `--no-github`.
 

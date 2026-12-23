@@ -20,7 +20,7 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/khromov/gpuix-fractalsvelte.git",
+		"url": "git+https://github.com/fractalmandala/gpuix-fractalsvelte.git",
 		"directory": "packages/create-gpuix-fractalsvelte"
 	},
 	"homepage": "https://gpuix-fractalsvelte.stanislav.garden",

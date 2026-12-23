@@ -1,6 +1,6 @@
 # Shipping an app
 
-An app made with `npm create gpuix-fractalsvelte` builds into something you can hand to people with one
+An app made with `npm create @fractaldesign/gpuix-fractalsvelte` builds into something you can hand to people with one
 command:
 
 ```bash

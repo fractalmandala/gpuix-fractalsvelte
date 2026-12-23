@@ -1,7 +1,7 @@
 # gpuix-fractalsvelte starter
 
 The smallest project that consumes `gpuix-fractalsvelte` from npm: a counter in a native GPUI window.
-`npm create gpuix-fractalsvelte@latest` copies it into a new directory; then:
+`npm create @fractaldesign/gpuix-fractalsvelte@latest` copies it into a new directory; then:
 
 ```bash
 npm install
@@ -24,7 +24,7 @@ bun  --conditions svelte-custom-renderer --conditions development --preload @fra
 
 - `app.ts` — the entry: `render_hot` opens the window and remounts `App.svelte` on every save.
 - `App.svelte` — the component. Styling is a `<style>` block of class rules; see
-  [docs/styling.md](https://github.com/khromov/@fractaldesign/gpuix-fractalsvelte/blob/main/docs/styling.md) for what
+  [docs/styling.md](https://github.com/fractalmandala/gpuix-fractalsvelte/blob/main/docs/styling.md) for what
   CSS reaches GPUI.
 - `standalone.ts` and `build.ts` — `npm run build` compiles `standalone.ts` into the platform's
   app with Bun: `dist/<name>.app` on macOS, `dist/<slug>.exe` on Windows, `dist/<slug>` on Linux
@@ -40,7 +40,7 @@ bun  --conditions svelte-custom-renderer --conditions development --preload @fra
   and with the repository named it fills in the `update` line of `standalone.ts`; otherwise
   uncomment that line yourself. The app then checks that manifest through `check_for_update()`
   from `@fractaldesign/gpuix-fractalsvelte/update` (`App.svelte` shows the banner). See
-  [docs/updating.md](https://github.com/khromov/@fractaldesign/gpuix-fractalsvelte/blob/main/docs/updating.md).
+  [docs/updating.md](https://github.com/fractalmandala/gpuix-fractalsvelte/blob/main/docs/updating.md).
 - `test.ts` — a headless test through `@fractaldesign/gpuix-fractalsvelte/test`; plain script, exits 1 on failure.
   Runs on macOS and Windows, where the headless renderer is built.
 - `svelte.d.ts` — declares `*.svelte` modules for `tsc`.

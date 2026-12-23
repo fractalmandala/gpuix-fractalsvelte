@@ -42,7 +42,7 @@ const awkward = join(root, 'test', '.bundle-tmp', 'gpuix svelte ’x');
 rmSync(join(root, 'test', '.bundle-tmp'), { recursive: true, force: true });
 mkdirSync(awkward, { recursive: true });
 
-check('a slug is lowercase ASCII words joined by dashes', app_slug('GPUIX + Svelte — Tic-tac-toe é'), 'gpuix-fractalsvelte-tic-tac-toe');
+check('a slug is lowercase ASCII words joined by dashes', app_slug('GPUIX + Svelte — Tic-tac-toe é'), 'gpuix-svelte-tic-tac-toe');
 check('a name with nothing usable in it slugs to "app"', app_slug('—'), 'app');
 
 const project = join(scratch, 'project');
@@ -174,7 +174,7 @@ check(
 		{
 			name: 'Tic-tac-toe',
 			identifier: 'dev.gpuix.svelte.tictactoe',
-			update: { manifest: 'https://github.com/khromov/@fractaldesign/gpuix-fractalsvelte/releases/latest/download/update.json' },
+			update: { manifest: 'https://github.com/fractalmandala/gpuix-fractalsvelte/releases/latest/download/update.json' },
 			title: 'GPUIX + Svelte — Tic-tac-toe'
 		},
 		{ identifier: 'com.example.gpuix-fractalsvelte-starter', title: 'gpuix-fractalsvelte starter' }

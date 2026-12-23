@@ -125,6 +125,4 @@ component that runs on both renderers branches on `IS_GPUIX`:
 `autofocus` differs too. GPUI focuses the element as it mounts, while Svelte in a browser moves
 focus only when nothing else has it, and the button that opened a menu always does. So in the
 browser a menu or dialog also focuses its first control from an attachment, once its layer is in
-the document: `queueMicrotask(() => focus_element(node))`. The
-[shared components demo](https://github.com/khromov/gpuix-fractalsvelte-sveltekit-shared-components-demo)
-does all of this in `src/lib/gpui.ts`, and tests it on both renderers.
+the document: `queueMicrotask(() => focus_element(node))`.
