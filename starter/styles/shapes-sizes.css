@@ -1,0 +1,103 @@
+:root, [data-density='cozy'] {
+	--radius-xs: 2px;
+	--radius-sm: 3px;
+	--radius-md: 6px;
+	--radius-bs: 12px;
+	--radius-lg: 16px;
+	--radius-full: 999px;
+
+	--h-xs: 12px;
+	--h-sm: 16px;
+	--h-md: 20px;
+	--h-bs: 27px;
+	--h-lg: 32px;
+	--h-xl: 40px;
+	--h-2xl: 48px;
+	--h-3xl: 64px;
+
+	--measure-xs: 14rem;
+	--measure-sm: 20rem;
+	--measure-md: 28rem;
+	--measure-bs: 32rem;
+	--measure-lg: 36rem;
+	--measure-xl: 48rem;
+	--measure-2xl: 64rem;
+	--measure-3xl: 80rem;
+	--measure-4xl: 100rem;
+}
+
+.rect { border-radius: 0 }
+.mincurved { border-radius: var(--radius-sm)}
+.modern { border-radius: var(--radius-md)}
+.curved { border-radius: var(--radius-bs)}
+.round { border-radius: var(--radius-full)}
+
+.radius-xs { border-radius: var(--radius-xs);}
+.radius-sm { border-radius: var(--radius-sm);}
+.radius-md { border-radius: var(--radius-md);}
+.radius-bs { border-radius: var(--radius-bs);}
+.radius-lg { border-radius: var(--radius-lg);}
+.radius-full { border-radius: var(--radius-full);}
+
+.h-xs { height: var(--h-xs) ;}
+.h-sm { height: var(--h-sm);}
+.h-md { height: var(--h-md);}
+.h-bs { height: var(--h-bs);}
+.h-lg { height: var(--h-lg);}
+.h-xl { height: var(--h-xl);}
+.h-2xl { height: var(--h-2xl);}
+.h-3xl { height: var(--h-3xl);}
+
+/* Measures and clamps first: each sets a width AND a cap (or a centring
+ * margin). The single-property sizing utilities follow, so .measure-lg.wmax or
+ * .width-md.wfull resolves to the single property. */
+.measure-xs { width: 100%; max-width: var(--measure-xs); }
+.measure-sm { width: 100%; max-width: var(--measure-sm); }
+.measure-md { width: 100%; max-width: var(--measure-md); }
+.measure-bs { width: 100%; max-width: var(--measure-bs); }
+.measure-lg { width: 100%; max-width: var(--measure-lg); }
+.measure-xl { width: 100%; max-width: var(--measure-xl); }
+.measure-2xl { width: 100%; max-width: var(--measure-2xl); }
+.measure-3xl { width: 100%; max-width: var(--measure-3xl); }
+.measure-4xl { width: 100%; max-width: var(--measure-4xl); }
+
+.width-xs { width: 100%; max-width: var(--measure-xs); }
+.width-sm { width: 100%; max-width: var(--measure-sm); }
+.width-md { width: 100%; max-width: var(--measure-md); }
+.width-bs { width: 100%; max-width: var(--measure-bs); }
+.width-lg { width: 100%; max-width: var(--measure-lg); }
+.width-xl { width: 100%; max-width: var(--measure-xl); }
+.width-2xl { width: 100%; max-width: var(--measure-2xl); }
+.width-3xl { width: 100%; max-width: var(--measure-3xl); }
+.width-4xl { width: 100%; max-width: var(--measure-4xl); }
+
+.max-h-xs { max-height: var(--measure-xs); }
+.max-h-sm { max-height: var(--measure-sm); }
+.max-h-md { max-height: var(--measure-md); }
+.max-h-bs { max-height: var(--measure-bs); }
+.max-h-lg { max-height: var(--measure-lg); }
+.max-h-xl { max-height: var(--measure-xl); }
+.max-h-2xl { max-height: var(--measure-2xl); }
+.max-h-3xl { max-height: var(--measure-3xl); }
+.max-h-4xl { max-height: var(--measure-4xl); }
+
+.clamp-xs { max-width: var(--measure-xs); margin-inline: auto; }
+.clamp-sm { max-width: var(--measure-sm); margin-inline: auto; }
+.clamp-md { max-width: var(--measure-md); margin-inline: auto; }
+.clamp-bs { max-width: var(--measure-bs); margin-inline: auto; }
+.clamp-lg { max-width: var(--measure-lg); margin-inline: auto; }
+.clamp-xl { max-width: var(--measure-xl); margin-inline: auto; }
+.clamp-2xl { max-width: var(--measure-2xl); margin-inline: auto; }
+.clamp-3xl { max-width: var(--measure-3xl); margin-inline: auto; }
+.clamp-4xl { max-width: var(--measure-4xl); margin-inline: auto; }
+
+.wfull { width: 100%; }
+.hfull { height: 100%; }
+.wmax { width: max-content; }
+.hmax { height: max-content; }
+.full { width: 100%; height: 100%; }
+.wmin0 { min-width: 0; }
+.hmin0 { min-height: 0; }
+.min0 { min-width: 0; min-height: 0; }
+.hfull-dvh { min-height: 100dvh; }
+.hfull-fitted { min-height: calc(100dvh - var(--header-height) - var(--footer-height)); }

@@ -1,0 +1,88 @@
+/* Layer order restated, so this file imported on its own still cascades right. */
+@layer base, tokens, components, types;
+
+:root {
+	--glass-blur: 1rem;
+  --glass-alpha: 72%;
+}
+
+.border { border: 1px solid var(--border); }
+.border-subtle { border: 1px solid var(--border-subtle); }
+.border-strong { border: 1px solid var(--border-strong); }
+.border-dashed { border: 1px dashed var(--border); }
+.border-none { border: none; }
+.bt { border-top: 1px solid var(--border); }
+.br { border-right: 1px solid var(--border); }
+.bb { border-bottom: 1px solid var(--border); }
+.bl { border-left: 1px solid var(--border); }
+.bt-str { border-top: 1px solid var(--border-strong); }
+.br-str { border-right: 1px solid var(--border-strong); }
+.bb-str { border-bottom: 1px solid var(--border-strong); }
+.bl-str { border-left: 1px solid var(--border-strong); }
+.bt-sub { border-top: 1px solid var(--border-subtle); }
+.br-sub { border-right: 1px solid var(--border-subtle); }
+.bb-sub { border-bottom: 1px solid var(--border-subtle); }
+.bl-sub { border-left: 1px solid var(--border-subtle); }
+.bt-dash { border-top: 1px dashed var(--border); }
+.br-dash { border-right: 1px dashed var(--border); }
+.bb-dash { border-bottom: 1px dashed var(--border); }
+.bl-dash { border-left: 1px dashed var(--border); }
+
+.shad-none { box-shadow: none; }
+.shad-xs { box-shadow: var(--shadow-xs); }
+.shad-sm { box-shadow: var(--shadow-sm); }
+.shad-md { box-shadow: var(--shadow-md); }
+.shad-bs { box-shadow: var(--shadow-bs); }
+.shad-lg { box-shadow: var(--shadow-lg); }
+.shad-xl { box-shadow: var(--shadow-xl); }
+.shad-2xl { box-shadow: var(--shadow-2xl); }
+.shad-3xl { box-shadow: var(--shadow-3xl); }
+
+.shad-hover-xs { box-shadow: var(--shadow-xs); }
+.shad-hover-xs:hover { box-shadow: none; }
+.shad-hover-sm { box-shadow: var(--shadow-sm); }
+.shad-hover-sm:hover { box-shadow: var(--shadow-xs); }
+.shad-hover-md { box-shadow: var(--shadow-md); }
+.shad-hover-md:hover { box-shadow: var(--shadow-xs); }
+.shad-hover-bs { box-shadow: var(--shadow-bs); }
+.shad-hover-bs:hover { box-shadow: var(--shadow-xs); }
+.shad-hover-lg { box-shadow: var(--shadow-lg); }
+.shad-hover-lg:hover { box-shadow: var(--shadow-xs); }
+.shad-hover-xl { box-shadow: var(--shadow-xl); }
+.shad-hover-xl:hover { box-shadow: var(--shadow-xs); }
+.shad-hover-2xl { box-shadow: var(--shadow-2xl); }
+.shad-hover-2xl:hover { box-shadow: var(--shadow-xs); }
+.shad-hover-3xl { box-shadow: var(--shadow-3xl); }
+.shad-hover-3xl:hover { box-shadow: var(--shadow-xs); }
+
+.focus-ring:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+.focus-theme:focus-visible { outline: 2px solid var(--theme-color); outline-offset: 2px; }
+.focus-none:focus, .focus-none:focus-visible { outline: none; }	
+
+/* Surfaces — each bundles fill, border and shadow into one decision, so they
+ * are recipes in the components layer: a utility on the same element wins
+ * (elevated bg-panel, paneled shad-lg, glass border-none). */
+@layer components {
+	.elevated { background-color: var(--bg-surface); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-rim), var(--shadow-md);}
+	.glass { border: 1px solid var(--border); box-shadow: var(--shadow-rim), var(--shadow-md); background-color: color-mix(in oklab, var(--bg-overlay) var(--glass-alpha), transparent); backdrop-filter: blur(var(--glass-blur)) saturate(1.6); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.6);}
+	.paneled { background-color: var(--bg-panel); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-rim), var(--shadow-md); }
+	.overlayed { background-color: var(--bg-overlay); border: 1px solid var(--border-subtle); box-shadow: var(--shadow-rim), var(--shadow-md);}
+}
+
+/* Single-concern surface utilities: they win over the recipes above. */
+.outlined { border: 1px solid var(--border)}
+.vacant { background-color: transparent; }
+.backdrop-blur { backdrop-filter: blur(0.25rem); -webkit-backdrop-filter: blur(0.25rem); }
+.field { transition: border-color var(--motionin1), box-shadow var(--motionin1); }
+.field:focus-within { border-color: var(--theme-color); box-shadow: 0 0 0 2px var(--ring); }
+.field.is-invalid:focus-within, .field[data-invalid]:focus-within, .field:has([aria-invalid='true']):focus-within { border-color: var(--danger); }
+.field > input:focus-visible, .field > textarea:focus-visible, .field > .input:focus-visible, .field > [role='combobox']:focus-visible { outline: none; box-shadow: none; }
+
+/* The lit top edge of a raised surface. Combines with the elevation ladder. */
+.rim { box-shadow: var(--shadow-rim); }
+.rim.shad-sm { box-shadow: var(--shadow-rim), var(--shadow-sm); }
+.rim.shad-md { box-shadow: var(--shadow-rim), var(--shadow-md); }
+.rim.shad-lg { box-shadow: var(--shadow-rim), var(--shadow-lg); }
+.rim.shad-xl { box-shadow: var(--shadow-rim), var(--shadow-xl); }
+.rim.shad-2xl { box-shadow: var(--shadow-rim), var(--shadow-2xl); }
+.glow { box-shadow: 0 0 0 1px color-mix(in oklab, var(--theme-color) 45%, transparent), 0 0 2rem -0.5rem var(--theme-color); }

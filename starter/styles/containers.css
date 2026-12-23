@@ -1,0 +1,186 @@
+/* Layer order restated, so this file imported on its own still cascades right. */
+@layer base, tokens, components, types;
+
+.box, .column { display: flex; flex-direction: column; }
+.box.xcenter, .column.xcenter { align-items: center; text-align: center;}
+.box.xleft, .column.xleft { align-items: flex-start; text-align: left; }
+.box.xright, .column.xright { align-items: flex-end; text-align: right; }
+.box.ycenter, .column.ycenter { justify-content: center; }
+.box.ytop, .column.ytop { justify-content: flex-start; }
+.box.ybot, .column.ybot { justify-content: flex-end; }
+.box.ybetween, .column.ybetween { justify-content: space-between; }
+.box.yevenly, .column.yevenly { justify-content: space-evenly; }
+.box.yaround, .column.yaround { justify-content: space-around; }
+.box.yinherit, .column.yinherit { justify-content: inherit; }
+.box.xinherit, .column.xinherit { align-items: inherit; }
+
+.row { display: flex; flex-direction: row; }
+.row.xleft { justify-content: flex-start; }
+.row.xcenter { justify-content: center; }
+.row.xright { justify-content: flex-end; }
+.row.xbetween { justify-content: space-between; }
+.row.xevenly { justify-content: space-evenly; }
+.row.xaround { justify-content: space-around; }
+.row.ycenter { align-items: center; }
+.row.ytop { align-items: flex-start; }
+.row.ybot { align-items: flex-end; }
+.row.xinherit { justify-content: inherit; }
+.row.yinherit { align-items: inherit; }
+
+.grid, .grid-1, .grid-2, .grid-3, .grid-4, .grid-5, .grid-6, .grid-7, .grid-8, .grid-9, .grid-10, .grid-11, .grid-12 { display: grid; }
+.grid.center, .grid-2.center, .grid-3.center, .grid-4.center, .grid-5.center, .grid-6.center, .grid-7.center, .grid-8.center, .grid-9.center, .grid-10.center, .grid-11.center, .grid-12.center { place-items: center; }
+.grid.xcenter, .grid-2.xcenter, .grid-3.xcenter, .grid-4.xcenter, .grid-5.xcenter, .grid-6.xcenter, .grid-7.xcenter, .grid-8.xcenter, .grid-9.xcenter, .grid-10.xcenter, .grid-11.xcenter, .grid-12.xcenter { justify-items: center; text-align: center; }
+.grid.xleft, .grid-2.xleft, .grid-3.xleft, .grid-4.xleft, .grid-5.xleft, .grid-6.xleft, .grid-7.xleft, .grid-8.xleft, .grid-9.xleft, .grid-10.xleft, .grid-11.xleft, .grid-12.xleft { justify-items: start; text-align: left; }
+.grid.xright, .grid-2.xright, .grid-3.xright, .grid-4.xright, .grid-5.xright, .grid-6.xright, .grid-7.xright, .grid-8.xright, .grid-9.xright, .grid-10.xright, .grid-11.xright, .grid-12.xright { justify-items: end; text-align: right; }
+.grid.xstretch, .grid-2.xstretch, .grid-3.xstretch, .grid-4.xstretch, .grid-5.xstretch, .grid-6.xstretch, .grid-7.xstretch, .grid-8.xstretch, .grid-9.xstretch, .grid-10.xstretch, .grid-11.xstretch, .grid-12.xstretch { justify-items: stretch; }
+.grid.ycenter, .grid-2.ycenter, .grid-3.ycenter, .grid-4.ycenter, .grid-5.ycenter, .grid-6.ycenter, .grid-7.ycenter, .grid-8.ycenter, .grid-9.ycenter, .grid-10.ycenter, .grid-11.ycenter, .grid-12.ycenter { align-items: center; }
+.grid.ytop, .grid-2.ytop, .grid-3.ytop, .grid-4.ytop, .grid-5.ytop, .grid-6.ytop, .grid-7.ytop, .grid-8.ytop, .grid-9.ytop, .grid-10.ytop, .grid-11.ytop, .grid-12.ytop { align-items: start; }
+.grid.ybot, .grid-2.ybot, .grid-3.ybot, .grid-4.ybot, .grid-5.ybot, .grid-6.ybot, .grid-7.ybot, .grid-8.ybot, .grid-9.ybot, .grid-10.ybot, .grid-11.ybot, .grid-12.ybot { align-items: end; }
+.grid.ystretch, .grid-2.ystretch, .grid-3.ystretch, .grid-4.ystretch, .grid-5.ystretch, .grid-6.ystretch, .grid-7.ystretch, .grid-8.ystretch, .grid-9.ystretch, .grid-10.ystretch, .grid-11.ystretch, .grid-12.ystretch { align-items: stretch; }
+.grid.xbetween, .grid-2.xbetween, .grid-3.xbetween, .grid-4.xbetween, .grid-5.xbetween, .grid-6.xbetween, .grid-7.xbetween, .grid-8.xbetween, .grid-9.xbetween, .grid-10.xbetween, .grid-11.xbetween, .grid-12.xbetween { justify-content: space-between; }
+.grid.xevenly, .grid-2.xevenly, .grid-3.xevenly, .grid-4.xevenly, .grid-5.xevenly, .grid-6.xevenly, .grid-7.xevenly, .grid-8.xevenly, .grid-9.xevenly, .grid-10.xevenly, .grid-11.xevenly, .grid-12.xevenly { justify-content: space-evenly; }
+.grid.xaround, .grid-2.xaround, .grid-3.xaround, .grid-4.xaround, .grid-5.xaround, .grid-6.xaround, .grid-7.xaround, .grid-8.xaround, .grid-9.xaround, .grid-10.xaround, .grid-11.xaround, .grid-12.xaround { justify-content: space-around; }
+.grid.ybetween, .grid-2.ybetween, .grid-3.ybetween, .grid-4.ybetween, .grid-5.ybetween, .grid-6.ybetween, .grid-7.ybetween, .grid-8.ybetween, .grid-9.ybetween, .grid-10.ybetween, .grid-11.ybetween, .grid-12.ybetween { align-content: space-between; }
+.grid.yevenly, .grid-2.yevenly, .grid-3.yevenly, .grid-4.yevenly, .grid-5.yevenly, .grid-6.yevenly, .grid-7.yevenly, .grid-8.yevenly, .grid-9.yevenly, .grid-10.yevenly, .grid-11.yevenly, .grid-12.yevenly { align-content: space-evenly; }
+.grid.yaround, .grid-2.yaround, .grid-3.yaround, .grid-4.yaround, .grid-5.yaround, .grid-6.yaround, .grid-7.yaround, .grid-8.yaround, .grid-9.yaround, .grid-10.yaround, .grid-11.yaround, .grid-12.yaround { align-content: space-around; }
+
+.grid-1 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-2 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-3 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-4 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-5 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-6 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-7 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-8 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-9 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-10 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-11 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-12 { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); }
+
+@media (min-width: 1025px) { 
+	.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } 
+	.grid-6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } 
+	.grid-7 { grid-template-columns: repeat(3, minmax(0, 1fr)); } 
+	.grid-8 { grid-template-columns: repeat(2, minmax(0, 1fr)); } 
+	.grid-9 { grid-template-columns: repeat(3, minmax(0, 1fr)); } 
+	.grid-10 { grid-template-columns: repeat(2, minmax(0, 1fr)); } 
+	.grid-11 { grid-template-columns: repeat(3, minmax(0, 1fr)); } 
+	.grid-12 { grid-template-columns: repeat(3, minmax(0, 1fr)); } 
+}
+@media (min-width: 1281px) { 
+	.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+	.grid-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } 
+	.grid-7 { grid-template-columns: repeat(7, minmax(0, 1fr)); } 
+	.grid-8 { grid-template-columns: repeat(8, minmax(0, 1fr)); } 
+	.grid-9 { grid-template-columns: repeat(9, minmax(0, 1fr)); } 
+	.grid-10 { grid-template-columns: repeat(10, minmax(0, 1fr)); } 
+	.grid-11 { grid-template-columns: repeat(11, minmax(0, 1fr)); } 
+	.grid-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); } 
+}
+
+.cspan-1 { grid-column: span 1; }
+.cspan-2 { grid-column: span 2; }
+.cspan-3 { grid-column: span 3; }
+.cspan-4 { grid-column: span 4; }
+.cspan-5 { grid-column: span 5; }
+.cspan-6 { grid-column: span 6; }
+.cspan-7 { grid-column: span 7; }
+.cspan-8 { grid-column: span 8; }
+.cspan-9 { grid-column: span 9; }
+.cspan-10 { grid-column: span 10; }
+.cspan-11 { grid-column: span 11; }
+.cspan-12 { grid-column: span 12; }
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(var(--card-min), 100%), 1fr)); }
+.wrap { flex-wrap: wrap; }
+.grow { flex: 1 1 0%; }
+.shrink-0 { flex-shrink: 0; }
+.relative { position: relative; }
+.absolute { position: absolute; }
+.cover { position: absolute; inset: 0; }
+.fixed { position: fixed; }
+.sticky { position: sticky; }
+.z-sticky { z-index: var(--z-sticky); }
+.z-raised { z-index: var(--z-raised); }
+.z-modal { z-index: var(--z-modal); }
+.z-toast { z-index: var(--z-toast); }
+
+.scroll-y { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
+.scroll-x { overflow-x: auto; overflow-y: hidden; overscroll-behavior: contain; }
+.scroll-menu { max-height: 16rem; overflow-y: auto; overscroll-behavior: contain; }
+.scroll-pad { scroll-padding-block: var(--space-xl); }
+.scroll-thin { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
+.scroll-hidden { scrollbar-width: none; }
+.pointer { cursor: pointer; }
+.pointer-none { pointer-events: none; }
+.pointer-auto { pointer-events: auto; }
+.select-none { user-select: none; -webkit-user-select: none; }
+.square { aspect-ratio: 1; }
+.dim { opacity: 0.5; }
+.touch-none { touch-action: none; }
+.fit-cover { object-fit: cover; }
+.fit-contain { object-fit: contain; }
+.fit-fill { object-fit: fill; }
+.fit-scale-down { object-fit: scale-down; }
+
+.pin-tl, .pin-tr, .pin-bl, .pin-br { position: absolute; z-index: var(--z-raised); }
+.pin-tl { top: var(--space-sm); left: var(--space-sm); }
+.pin-tr { top: var(--space-sm); right: var(--space-sm); }
+.pin-bl { bottom: var(--space-sm); left: var(--space-sm); }
+.pin-br { bottom: var(--space-sm); right: var(--space-sm); }
+/* hidden from sight, still focusable and read by screen readers */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+/* Recipes — prose columns, media frames and the reel style their children,
+ * so they sit in the components layer: a utility on the element or on a child
+ * (mt-lg on a heading, fit-contain on the img) wins. */
+@layer components {
+	.prose { max-width: var(--prose-clamp); margin-inline: auto; display: flex; flex-direction: column; gap: var(--space-bs); }
+	.prose h1:first-child, .prose h2:first-child, .prose h3:first-child, .prose h4:first-child { margin-top: 0; }
+
+	.prose-left { max-width: var(--prose-clamp); margin-right: auto; display: flex; flex-direction: column; gap: var(--space-sm); }
+	.prose-left h1:first-child, .prose-left h2:first-child, .prose-left h3:first-child, .prose-left h4:first-child { margin-top: 0; }
+
+	.frame-16-9 { aspect-ratio: 16 / 9; overflow: hidden; position: relative; }
+	.frame-16-9 img, .frame-16-9 video, .frame-16-9 iframe, .frame-16-9 svg { width: 100%; height: 100%; object-fit: cover; }
+
+	.frame-9-16 { aspect-ratio: 9 / 16; overflow: hidden; position: relative; }
+	.frame-9-16 img, .frame-9-16 video, .frame-9-16 iframe, .frame-9-16 svg { width: 100%; height: 100%; object-fit: cover; }
+
+	.frame-4-3 { aspect-ratio: 4 / 3; overflow: hidden; position: relative; }
+	.frame-4-3 img, .frame-4-3 video, .frame-4-3 iframe, .frame-4-3 svg { width: 100%; height: 100%; object-fit: cover; }
+
+	.frame-3-4 { aspect-ratio: 3 / 4; overflow: hidden; position: relative; }
+	.frame-3-4 img, .frame-3-4 video, .frame-3-4 iframe, .frame-3-4 svg { width: 100%; height: 100%; object-fit: cover; }
+
+	.frame-3-2 { aspect-ratio: 3 / 2; overflow: hidden; position: relative; }
+	.frame-3-2 img, .frame-3-2 video, .frame-3-2 iframe, .frame-3-2 svg { width: 100%; height: 100%; object-fit: cover; }
+
+	.frame-2-3 { aspect-ratio: 2 / 3; overflow: hidden; position: relative; }
+	.frame-2-3 img, .frame-2-3 video, .frame-2-3 iframe, .frame-2-3 svg { width: 100%; height: 100%; object-fit: cover; }
+
+	.frame-1-1 { aspect-ratio: 1 / 1; overflow: hidden; position: relative; }
+	.frame-1-1 img, .frame-1-1 video, .frame-1-1 iframe, .frame-1-1 svg { width: 100%; height: 100%; object-fit: cover; }
+
+	.reel { display: flex; flex-direction: row; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: inline mandatory; }
+	.reel > * { flex: 0 0 auto; scroll-snap-align: start; }
+}
+
+.inline { display: inline; }
+.block { display: block; }
+.inline-block { display: inline-block; }
+.inline-flex { display: inline-flex; }
+.contents { display: contents; }
+.inline-grid { display: inline-grid; }
+.table { display: table; }
+.display-none { display: none; }
+
+.overflow-hidden { overflow: hidden; }
+.overflow-visible { overflow: visible; }
+.isolate { isolation: isolate; }
+
+.flex-shrink, .shrink { flex-shrink: 1 }

@@ -1,0 +1,23 @@
+/* fractalstyler — the stylesheet, as one file. Importing this file is the same
+as importing the stylesheets one by one, in this order. To use a subset, import
+the files you need from '@fractaldesign/fractalstyler/styles/<file>.css'.
+
+Cascade: configurations.css declares @layer base, tokens, components, types;
+(every file that uses a layer restates it). Resets, tokens, recipes and data-*
+types live in those layers; every utility is unlayered, so a utility always
+wins over a reset, recipe or type no matter which file loaded first. Import
+order only matters between two utilities that set the same property.
+*/
+@import './configurations.css';
+@import './gaps-pads-margins.css';
+@import './shapes-sizes.css';
+@import './containers.css';
+@import './typography.css';
+@import './border-elevation-focus.css';
+@import './layout-shell.css';
+@import './colors-themes.css';
+@import './motion-animation.css';
+@import './components.css';
+@import './component-props.css';
+@import './types.css';
+@import './colorpacks.css';

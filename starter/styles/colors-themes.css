@@ -1,0 +1,254 @@
+/* Layer order restated, so this file imported on its own still cascades right. */
+@layer base, tokens, components, types;
+
+@layer tokens {
+  :root {
+    --hue: 40;
+    --chroma: 0.2;
+    --tint: 0.012;
+  }
+  [data-theme='fractalsvelte'] { --hue: 40; --chroma: 0.2; --tint: 0.012; }
+  [data-theme='aurora'] { --hue: 168; --chroma: 0.15; --tint: 0.01; }
+  [data-theme='ocean'] { --hue: 238; --chroma: 0.17; --tint: 0.014; }
+  [data-theme='ember'] { --hue: 42; --chroma: 0.19; --tint: 0.01; }
+  [data-theme='rose'] { --hue: 8; --chroma: 0.2; --tint: 0.01; }
+  [data-theme='lime'] { --hue: 128; --chroma: 0.2; --tint: 0.008; }
+  [data-theme='amber'] { --hue: 78; --chroma: 0.17; --tint: 0.01; }
+  [data-theme='mono'] { --hue: 268; --chroma: 0; --tint: 0; }
+
+  [data-mode='light'],
+  [data-mode='light'] [data-theme='fractalsvelte'] {
+    color-scheme: light;
+    --white-fixed: oklch(1 0 0);
+    --black-fixed: oklch(0.210 0.006 285.9);
+    --bg: oklch(0.995 calc(var(--tint) * 0.3) var(--hue));
+    --bg-surface: oklch(0.975 calc(var(--tint) * 0.5) var(--hue));
+    --bg-panel: oklch(0.96 calc(var(--tint) * 0.6) var(--hue));
+    --bg-overlay: oklch(1 0 0);
+    --bg-button: oklch(0.2 var(--tint) var(--hue));
+    --bg-button-hover: oklch(0.29 var(--tint) var(--hue));
+    --bg-button-active: oklch(0.14 var(--tint) var(--hue));
+    --bg-button-secondary: oklch(0.93 calc(var(--tint) * 0.6) var(--hue));
+    --bg-button-secondary-hover: oklch(0.9 calc(var(--tint) * 0.6) var(--hue));
+    --bg-button-secondary-active: oklch(0.87 calc(var(--tint) * 0.6) var(--hue));
+    --bg-input: oklch(0.985 calc(var(--tint) * 0.4) var(--hue));
+    --state-hover: oklch(0 0 0 / 0.045);
+    --state-selected: oklch(0 0 0 / 0.08);
+    --border: oklch(0.91 calc(var(--tint) * 0.6) var(--hue));
+    --border-strong: oklch(0.82 calc(var(--tint) * 0.8) var(--hue));
+    --border-subtle: oklch(0.945 calc(var(--tint) * 0.5) var(--hue));
+    --text-primary: oklch(0.18 var(--tint) var(--hue));
+    --text-secondary: oklch(0.42 var(--tint) var(--hue));
+    --text-muted: oklch(0.58 var(--tint) var(--hue));
+    --text-inverse: oklch(0.99 0 0);
+    --theme-color: oklch(0.60 var(--chroma) var(--hue));
+    --text-accent: oklch(0.50 var(--chroma) var(--hue));
+    --text-neutral: oklch(0.42 0.002 140);
+    --text-info: oklch(0.48 0.18 260);
+    --text-success: oklch(0.46 0.14 140);
+    --text-warning: oklch(0.50 0.12 70);
+    --text-danger: oklch(0.50 0.19 25);
+    --theme-color-up: oklch(0.66 var(--chroma) var(--hue));
+    --theme-color-down: oklch(0.47 var(--chroma) var(--hue));
+    --success: oklch(0.65 0.200 138);
+    --success-hover: oklch(0.55 0.200 138);
+    --warning: oklch(0.85 0.180 92);
+    --warning-hover: oklch(0.80 0.180 92);
+    --danger: oklch(0.60 0.250 25);
+    --danger-hover: oklch(0.50 0.250 25);
+    --info: oklch(0.50 0.220 260);
+    --info-hover: oklch(0.40 0.220 260);
+    --neutral: oklch(0.80 0.002 140);
+    --neutral-hover: oklch(0.60 0.002 140);
+    --ring: oklch(0.55 var(--chroma) var(--hue) / 0.4);
+    --scrim: oklch(0.2 var(--tint) var(--hue) / 0.35);
+    --shadow-color: 0 0 0;
+    --shadow-rim: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    --shadow-xs: 0 1px 2px rgb(var(--shadow-color) / 0.05);
+    --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.1), 0 2px 4px rgb(var(--shadow-color) / 0.05);
+    --shadow-md: 0 2px 4px rgb(var(--shadow-color) / 0.1), 0 8px 16px rgb(var(--shadow-color) / 0.2);
+    --shadow-bs: 0 2px 4px rgb(var(--shadow-color) / 0.1), 0 6px 14px rgb(var(--shadow-color) / 0.2);
+    --shadow-lg: 0 4px 8px rgb(var(--shadow-color) / 0.1), 0 12px 24px rgb(var(--shadow-color) / 0.2);
+    --shadow-xl: 0 8px 16px rgb(var(--shadow-color) / 0.1), 0 20px 36px rgb(var(--shadow-color) / 0.2);
+    --shadow-2xl: 0 12px 24px rgb(var(--shadow-color) / 0.1), 0 28px 48px rgb(var(--shadow-color) / 0.2);
+    --shadow-3xl: 0 16px 32px rgb(var(--shadow-color) / 0.1), 0 36px 64px rgb(var(--shadow-color) / 0.2);
+
+		--success-00: oklch(0.98 0.070 138);
+		--success-25: oklch(0.82 0.150 138);
+		--success-50: oklch(0.65 0.200 138);
+		--success-75:  oklch(0.45 0.200 138);
+		--success-100:  oklch(0.25 0.200 138);
+
+		--warning-00: oklch(0.95 0.100 92);
+		--warning-25: oklch(0.90 0.140 92);
+		--warning-50: oklch(0.85 0.180 92);
+		--warning-75: oklch(0.70 0.180 92);
+		--warning-100: oklch(0.55 0.180 92);
+
+		--danger-00: oklch(0.95 0.150 25);
+		--danger-25: oklch(0.76 0.150 25);
+		--danger-50: oklch(0.60 0.250 25);
+		--danger-75: oklch(0.40 0.250 25);
+		--danger-100: oklch(0.20 0.250 25);
+
+		--info-00: oklch(0.95 0.050 260);
+		--info-25: oklch(0.70 0.150 260);
+		--info-50: oklch(0.50 0.220 260);
+		--info-75: oklch(0.35 0.220 260);
+		--info-100: oklch(0.20 0.120 260);
+
+		--neutral-00: oklch(0.92 0.002 210);
+		--neutral-25: oklch(0.80 0.002 140);
+		--neutral-50: oklch(0.60 0.010 140);
+		--neutral-75: oklch(0.40 0.010 140);
+		--neutral-100: oklch(0.30 0.010 140);
+  }
+
+  [data-mode='dark'],
+  [data-mode='dark'] [data-theme='fractalsvelte'] {
+    color-scheme: dark;
+    --white-fixed: oklch(1 0 0);
+    --black-fixed: oklch(0.210 0.006 285.9);
+    --bg: oklch(0.145 var(--tint) var(--hue));
+    --bg-surface: oklch(0.175 var(--tint) var(--hue));
+    --bg-panel: oklch(0.2 var(--tint) var(--hue));
+    --bg-overlay: oklch(0.225 var(--tint) var(--hue));
+    --bg-input: oklch(0.185 var(--tint) var(--hue));
+    --bg-button: oklch(0.96 var(--tint) var(--hue));
+    --bg-button-hover: oklch(0.88 var(--tint) var(--hue));
+    --bg-button-active: oklch(0.8 var(--tint) var(--hue));
+    --bg-button-secondary: oklch(0.27 var(--tint) var(--hue));
+    --bg-button-secondary-hover: oklch(0.31 var(--tint) var(--hue));
+    --bg-button-secondary-active: oklch(0.24 var(--tint) var(--hue));
+    --state-hover: oklch(1 0 0 / 0.06);
+    --state-selected: oklch(1 0 0 / 0.1);
+    --border: oklch(0.27 var(--tint) var(--hue));
+    --border-strong: oklch(0.35 var(--tint) var(--hue));
+    --border-subtle: oklch(0.225 var(--tint) var(--hue));
+    --text-primary: oklch(0.97 var(--tint) var(--hue));
+    --text-secondary: oklch(0.74 var(--tint) var(--hue));
+    --text-muted: oklch(0.56 var(--tint) var(--hue));
+    --text-inverse: oklch(0.145 var(--tint) var(--hue));
+    --theme-color: oklch(0.38 var(--chroma) var(--hue));
+    --text-accent: oklch(0.80 var(--chroma) var(--hue));
+    --text-neutral: oklch(0.78 0.004 265);
+    --text-info: oklch(0.80 0.12 255);
+    --text-success: oklch(0.82 0.16 140);
+    --text-warning: oklch(0.86 0.15 92);
+    --text-danger: oklch(0.78 0.15 25);
+    --theme-color-up: oklch(0.78 var(--chroma) var(--hue));
+    --theme-color-down: oklch(0.6 var(--chroma) var(--hue));
+    --success: oklch(0.723 0.192 149.6);
+    --success-hover: oklch(0.773 0.153 163.2);
+    --warning: oklch(0.873 0.179 92.2);
+    --warning-hover: oklch(0.879 0.153 91.6);
+    --danger: oklch(0.637 0.208 25.3);
+    --danger-hover: oklch(0.711 0.166 22.2);
+    --info: oklch(0.714 0.143 254.6);
+    --info-hover: oklch(0.809 0.096 251.8);
+    --neutral: oklch(0.35 0.004 265);
+    --neutral-hover: oklch(0.44 0.004 265);
+    --ring: oklch(0.68 var(--chroma) var(--hue) / 0.5);
+    --scrim: oklch(0 0 0 / 0.6);
+    --shadow-color: 0 0 0;
+    --shadow-rim: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --shadow-xs: 0 1px 2px rgb(var(--shadow-color) / 0.3);
+    --shadow-sm: 0 1px 2px rgb(var(--shadow-color) / 0.25), 0 2px 4px rgb(var(--shadow-color) / 0.2);
+    --shadow-md: 0 2px 4px rgb(var(--shadow-color) / 0.2), 0 8px 16px rgb(var(--shadow-color) / 0.25);
+    --shadow-bs: 0 2px 4px rgb(var(--shadow-color) / 0.2), 0 6px 14px rgb(var(--shadow-color) / 0.25);
+    --shadow-lg: 0 4px 8px rgb(var(--shadow-color) / 0.25), 0 12px 24px rgb(var(--shadow-color) / 0.3);
+    --shadow-xl: 0 8px 16px rgb(var(--shadow-color) / 0.3), 0 20px 36px rgb(var(--shadow-color) / 0.35);
+    --shadow-2xl: 0 12px 24px rgb(var(--shadow-color) / 0.35), 0 28px 48px rgb(var(--shadow-color) / 0.4);
+    --shadow-3xl: 0 16px 32px rgb(var(--shadow-color) / 0.4), 0 36px 64px rgb(var(--shadow-color) / 0.45);
+
+		--success-00: oklch(0.27 0.070 138);
+		--success-25: oklch(0.42 0.120 138);
+		--success-50: oklch(0.65 0.200 138);
+		--success-75: oklch(0.80 0.160 138);
+		--success-100: oklch(0.93 0.080 138);
+
+		--warning-00: oklch(0.27 0.059 92);
+		--warning-25: oklch(0.42 0.102 92);
+		--warning-50: oklch(0.65 0.170 92);
+		--warning-75: oklch(0.80 0.136 92);
+		--warning-100: oklch(0.93 0.068 92);
+
+		--danger-00: oklch(0.27 0.077 25);
+		--danger-25: oklch(0.42 0.132 25);
+		--danger-50: oklch(0.65 0.220 25);
+		--danger-75: oklch(0.80 0.176 25);
+		--danger-100: oklch(0.93 0.088 25);
+
+		--info-00: oklch(0.27 0.063 260);
+		--info-25: oklch(0.42 0.108 260);
+		--info-50: oklch(0.65 0.180 260);
+		--info-75: oklch(0.80 0.144 260);
+		--info-100: oklch(0.93 0.072 260);
+
+		--neutral-00: oklch(0.26 0.004 140);
+		--neutral-25: oklch(0.40 0.004 140);
+		--neutral-50: oklch(0.60 0.006 140);
+		--neutral-75: oklch(0.78 0.006 140);
+		--neutral-100: oklch(0.92 0.004 140);
+  }
+}
+
+/* A named theme paints the element with the recipe — a default, so it sits in
+ * base and a bg-* / text-* utility on the same element wins. */
+@layer base {
+  [data-theme='fractalsvelte'],
+  [data-theme='aurora'],
+  [data-theme='ocean'],
+  [data-theme='ember'],
+  [data-theme='rose'],
+  [data-theme='lime'],
+  [data-theme='amber'],
+  [data-theme='mono'] {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    accent-color: var(--theme-color);
+  }
+}
+
+.bg-main, .bg { background-color: var(--bg); }
+.bg-surface { background-color: var(--bg-surface); }
+.bg-panel { background-color: var(--bg-panel); }
+.bg-overlay { background-color: var(--bg-overlay); }
+.bg-scrim { background-color: var(--scrim); }
+.bg-theme { background-color: var(--theme-color); }
+.bg-none { background: transparent; }
+.bg-black { background-color: var(--black-fixed); }
+.bg-white { background-color: var(--white-fixed); }
+.bg-input { background-color: var(--bg-input); }
+.bg-button { background-color: var(--bg-button) ; }
+.bg-button-secondary { background-color: var(--bg-button-secondary) ; }
+
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-inverse { color: var(--text-inverse); }
+.text-white { color: var(--white-fixed); }
+.text-black { color: var(--black-fixed); }
+.text-theme { color: var(--text-accent); }
+.text-theme-up { color: var(--theme-color-up); }
+.text-theme-down { color: var(--theme-color-down); }
+.text-success { color: var(--text-success); }
+.text-warning { color: var(--text-warning); }
+.text-danger { color: var(--text-danger); } 
+.text-info { color: var(--text-info); }
+.text-neutral { color: var(--text-neutral); }
+
+.bg-success { background-color: var(--success); transition: background-color var(--motionout2); }
+.bg-success:hover { background-color: var(--success-hover); }
+.bg-warning { background-color: var(--warning); transition: background-color var(--motionout2); }
+.bg-warning:hover { background-color: var(--warning-hover); }
+.bg-danger { background-color: var(--danger); transition: background-color var(--motionout2); }
+.bg-danger:hover { background-color: var(--danger-hover); }
+.bg-info { background-color: var(--info); transition: background-color var(--motionout2); }
+.bg-info:hover { background-color: var(--info-hover); }
+.bg-neutral { background-color: var(--neutral); transition: background-color var(--motionout2); }
+.bg-neutral:hover { background-color: var(--neutral-hover); }
+
+/* States last: a state paints over whichever resting bg-* the element has. */
+.state-hover { background-color: var(--state-hover); }
+.state-selected { background-color: var(--state-selected); }

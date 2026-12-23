@@ -1,0 +1,226 @@
+/* Layer order restated, so this file imported on its own still cascades right. */
+@layer base, tokens, components, types;
+
+/* Every pattern in this file — shell, header, sidebars, sections, the
+ * floating/dialog/layer family — is a recipe, so the whole file sits in the
+ * components layer. A utility on the same element always wins
+ * (app-header px-lg, dialog pad-lg, sheet radius-sm). */
+@layer components {
+	.app-shell { 
+		display: flex; 
+		flex-direction: column; 
+		position: relative; 
+	}
+
+	.app-header { 
+		display: flex; 
+		flex-direction: row; 
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-bs);
+		position: sticky; 
+		top: 0; 
+		z-index: var(--z-sticky); 
+		height: var(--header-height); 
+		padding-inline: var(--app-inline); 
+	}
+
+	.app-header.clamped { 
+		width: var(--content-clamp); 
+		margin-inline: auto; 
+	}
+
+	.app-main { 
+		flex: 1 1 0%; 
+		min-width: 0; 
+		min-height: calc(100dvh - var(--fit-height)); display: flex; 
+		flex-direction: row; 
+	}
+
+	.app-main.clamped { 
+		width: var(--content-clamp); 
+		margin-inline: auto; 
+	}
+
+	.main-section { 
+		flex: 1 1 0%; 
+		min-width: 0; 
+	}
+
+	.main-section.solo { 
+		padding-inline: var(--app-inline); 
+	}
+
+	.sidebar-left, .sidebar-right { 
+		display: none; 
+		position: sticky; 
+		top: var(--header-height); 
+		height: calc(100dvh - var(--fit-height)); 
+		overflow-y: auto; 
+		scrollbar-color: oklch(0.95 0.001 50) var(--bg);
+	}
+
+	.sidebar-left::-webkit-scrollbar { width: 2px; }
+	.sidebar-right::-webkit-scrollbar { width: 2px; }
+
+	.sidebar-left ul, .sidebar-left ol, .sidebar-right ul, .sidebar-right ol { 
+		margin-left: 0; 
+		padding-left: 0; 
+	}
+
+	.sidebar-left { 
+		width: var(--sidebar-width-left); 
+	}
+	.sidebar-right { 
+		width: var(--sidebar-width-right); 
+	}
+
+	@media (max-width: 1024px) {
+		.app-shell.open .sidebar-left {
+			display: block;
+			position: fixed;
+			left: 0;
+			top: var(--header-height);
+			z-index: var(--z-modal);
+			height: calc(100dvh - var(--header-height));
+			background-color: var(--bg);
+			border-right: 1px solid var(--border-subtle);
+			box-shadow: var(--shadow-lg);
+		}
+	}
+
+	@media (min-width: 1025px) { 
+		.sidebar-left { display: block; } 
+	}
+
+	@media (min-width: 1281px) { 
+		.sidebar-right { display: block; } 
+	}
+
+	.app-footer { 
+		display: flex; 
+		flex-direction: row; 
+		align-items: center; 
+		padding-inline: var(--app-inline); 
+		min-height: var(--footer-height);
+		justify-content: space-between;
+		gap: var(--space-bs);
+	}
+
+	.content-section { 
+		width: 100%; 
+		display: flex; 
+		flex-direction: column;
+		gap: var(--space-bs);
+	}
+
+	.content-section.null { 
+		padding-inline: 0 var(--space-bs); 
+	}
+
+	.page-header { 
+		display: flex; 
+		flex-direction: column; 
+		gap: var(--space-sm);
+	}
+
+	@media (min-width: 769px) {
+		.content-section { padding-inline: var(--space-bs); }
+		.content-section.narrow-half { width: var(--measure-lg); margin-inline: auto; }
+		.content-section.narrow-wide { width: var(--measure-xl); margin-inline: auto; }
+	}
+
+	@media (min-width: 1025px) {
+		.content-section.narrow-full { width: var(--measure-lg); margin-inline: auto; }
+		.content-section.narrow-half { width: var(--measure-xl); padding-right: var(--space-xl); }
+		.content-section.narrow-wide { width: var(--measure-xl); }
+	}
+
+	@media (min-width: 1281px) {
+		.content-section.narrow-full { width: var(--measure-xl); }
+		.content-section.narrow-half { width: var(--measure-xl); padding-right: var(--content-aside); }
+		.content-section.narrow-wide { width: var(--measure-2xl); }
+	}
+
+	@media (min-width: 1441px) {
+		.content-section.narrow-wide { width: var(--measure-3xl); }
+		.content-section.narrow-half { width: var(--measure-2xl); }
+	}
+
+	.nav-section { display: flex; flex-direction: column; }
+	.logo-link { display: inline-flex; align-items: center; text-decoration: none; color: inherit; }
+	.toc-section { display: flex; flex-direction: column; }
+
+
+	.sidebar-left::-webkit-scrollbar-track { background-color: transparent }
+	.sidebar-left::-webkit-scrollbar-thumb {
+	  background-color: rgba(255, 255, 255, 0.22);
+	  border-radius: 999px;
+	}
+	.sidebar-right::-webkit-scrollbar-track { background-color: transparent }
+	.sidebar-right::-webkit-scrollbar-thumb {
+	  background-color: rgba(255, 255, 255, 0.22);
+	  border-radius: 999px;
+	}
+
+
+
+	/* The anchor names itself through --anchor; the floating element points at it. */
+	.anchor { anchor-name: var(--anchor); }
+	[data-anchor] { anchor-name: var(--anchor); }
+	.floating { 
+		position: fixed; position-anchor: var(--anchor); inset: auto; max-height: calc(100dvh - var(--space-lg)); position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline; 
+	}
+	.floating.at-top { position-area: top; margin-bottom: var(--offset); transform-origin: bottom; }
+	.floating.at-top-start { position-area: top span-right; margin-bottom: var(--offset); transform-origin: bottom left; }
+	.floating.at-top-end { position-area: top span-left; margin-bottom: var(--offset); transform-origin: bottom right; }
+	.floating.at-bottom { position-area: bottom; margin-top: var(--offset); transform-origin: top; }
+	.floating.at-bottom-start { position-area: bottom span-right; margin-top: var(--offset); transform-origin: top left; }
+	.floating.at-bottom-end { position-area: bottom span-left; margin-top: var(--offset); transform-origin: top right; }
+	.floating.at-left { position-area: left; margin-right: var(--offset); transform-origin: right; }
+	.floating.at-right { position-area: right; margin-left: var(--offset); transform-origin: left; }
+	.floating.at-right-start { position-area: right span-bottom; margin-left: var(--offset); transform-origin: top left; }
+	.floating.at-left-start { position-area: left span-bottom; margin-right: var(--offset); transform-origin: top right; }
+	.floating.at-left-end { position-area: left span-top; margin-right: var(--offset); transform-origin: bottom right; }
+	.floating.at-right-end { position-area: right span-top; margin-left: var(--offset); transform-origin: bottom left; }
+	.floating.match-anchor { min-width: anchor-size(width); }
+
+	/* A zero-size anchor fixed at the pointer (--px / --py, unitless px): context menus. */
+	.at-pointer { position: fixed; left: calc(var(--px, 0) * 1px); top: calc(var(--py, 0) * 1px); width: 0; height: 0; pointer-events: none; anchor-name: var(--anchor); }
+
+	/* A modal surface: <dialog class="dialog pop …">. */
+	.dialog { margin: auto; max-width: calc(100vw - var(--space-xl)); max-height: calc(100dvh - var(--space-xl)); }
+	.modal-pos { position: fixed; inset: 0; margin: auto; height: fit-content; width: calc(100vw - var(--space-xl)); max-height: calc(100dvh - var(--space-xl)); }
+	.dialog::backdrop { background-color: var(--scrim); backdrop-filter: blur(0.25rem); opacity: 0; transition: opacity calc(var(--speed3) * var(--motion-scale)) var(--transout2), overlay calc(var(--speed3) * var(--motion-scale)) allow-discrete, display calc(var(--speed3) * var(--motion-scale)) allow-discrete; }
+	.dialog[open]::backdrop { opacity: 1; }
+	@starting-style { .dialog[open]::backdrop { opacity: 0; } }
+
+	/* An edge-docked dialog: <dialog class="dialog sheet at-right pop enter-edge-right">. */
+	.dialog.sheet { margin: 0; max-width: 100vw; max-height: 100dvh; }
+	.dialog.sheet.at-right { inset: 0 0 0 auto; height: 100dvh; }
+	.dialog.sheet.at-left { inset: 0 auto 0 0; height: 100dvh; }
+	.dialog.sheet.at-top { inset: 0 0 auto 0; width: 100vw; }
+	.dialog.sheet.at-bottom { inset: auto 0 0 0; width: 100vw; }
+	.dialog.fullscreen { width: 100%; height: 100%; max-width: none; max-height: none; }
+
+	/* A top-layer surface that lays out as a column only while open. */
+	.open-column:is([open], :popover-open) { display: flex; flex-direction: column; }
+
+	/* A surface whose width (or, on a top / bottom sheet, height) comes from --size. */
+	.sized { width: var(--size, auto); }
+	.dialog.sheet.sized:is(.at-top, .at-bottom) { width: 100vw; height: var(--size, auto); }
+
+	/* A free top-layer region (toasts): <div popover="manual" class="layer …">. */
+	.layer { position: fixed; inset: auto; }
+	.layer.at-top { top: var(--space-bs); left: 50%; translate: -50% 0; }
+	.layer.at-top-start { top: var(--space-bs); left: var(--space-bs); }
+	.layer.at-top-end { top: var(--space-bs); right: var(--space-bs); }
+	.layer.at-bottom { bottom: var(--space-bs); left: 50%; translate: -50% 0; }
+	.layer.at-bottom-start { bottom: var(--space-bs); left: var(--space-bs); }
+	.layer.at-bottom-end { bottom: var(--space-bs); right: var(--space-bs); }
+
+	.page-section { display: flex; flex-direction: column; padding-bottom: var(--space-2xl); padding-top: var(--space-xs); }
+	@media (min-width: 1025px) { .page-section { min-height: calc(100vh - var(--header-height) - var(--footer-height)); } }
+
+	.page-content { display: flex; flex-direction: column; gap: var(--space-bs); }
+}
