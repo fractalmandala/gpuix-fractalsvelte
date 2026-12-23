@@ -1,6 +1,6 @@
 {
 	"name": "@fractaldesign/gpuix-fractalsvelte",
-	"version": "0.6.1",
+	"version": "0.6.2",
 	"description": "Svelte custom renderer for GPUI (Zed's GPU-accelerated UI framework), via @gpuix/native",
 	"type": "module",
 	"license": "MIT",
